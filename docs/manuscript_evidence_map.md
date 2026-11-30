@@ -13,8 +13,12 @@
 
 [All run records](../results/run_level_metrics_15.csv), [aggregate metrics](../results/model_metrics_mean_sd_ci95.csv), [supplementary evidence](supplementary_experimental_evidence.md). Main selection is retrospective: 12 main runs and 3 historical EAG full-gate runs; the latter are retained, have the same architecture as standard Attention U-Net, and are not treated as an independent architecture. Historical paired EAG–Attention Dice difference 0.000572, p=0.5807; no superiority or equivalence conclusion. The historical qualitative cases are retained transparently. No ablation, runtime, or new training is claimed. MSMA Net and MCSE-U-Net are literature-only comparators.
 
-| Comparison | Δ Dice | 95% paired t interval | unadjusted p |
-|---|---:|---:|---:|
-| MS-SE − U-Net | 0.040937 | [0.027592, 0.054282] | 0.0057 |
-| MS-SE − ResUNet | 0.039272 | [0.020120, 0.058424] | 0.0126 |
-| MS-SE − Attention U-Net | 0.038648 | [0.019651, 0.057644] | 0.0128 |
+| Comparison | Δ Dice | 95% paired t interval (unadjusted) | unadjusted p | Holm p |
+|---|---:|---:|---:|---:|
+| MS-SE − U-Net | 0.040937 | [0.027592, 0.054282] | 0.0057 | 0.0171 |
+| MS-SE − ResUNet | 0.039272 | [0.020120, 0.058424] | 0.0126 | 0.0252 |
+| MS-SE − Attention U-Net | 0.038648 | [0.019651, 0.057644] | 0.0128 | 0.0252 |
+
+The Holm adjustment covers only the three selected main overlap contrasts. Three paired seeds (df = 2), unadjusted confidence intervals, and retrospective model selection limit inference; the results remain exploratory, not confirmatory. No new training or inference.
+
+[Holm-adjusted main contrasts](../results/msse_main_paired_contrasts_holm.csv).

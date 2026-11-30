@@ -42,13 +42,13 @@ FIVES: 600 official training records (595 unique hashes), 510/90 train/validatio
 
 ### Retrospective paired comparisons from existing run-level scores
 
-| Comparison | Δ Dice | 95% paired t interval | unadjusted p |
-|---|---:|---:|---:|
-| MS-SE − U-Net | 0.040937 | [0.027592, 0.054282] | 0.0057 |
-| MS-SE − ResUNet | 0.039272 | [0.020120, 0.058424] | 0.0126 |
-| MS-SE − Attention U-Net | 0.038648 | [0.019651, 0.057644] | 0.0128 |
+| Comparison | Δ Dice | 95% paired t interval (unadjusted) | unadjusted p | Holm p |
+|---|---:|---:|---:|---:|
+| MS-SE − U-Net | 0.040937 | [0.027592, 0.054282] | 0.0057 | 0.0171 |
+| MS-SE − ResUNet | 0.039272 | [0.020120, 0.058424] | 0.0126 | 0.0252 |
+| MS-SE − Attention U-Net | 0.038648 | [0.019651, 0.057644] | 0.0128 | 0.0252 |
 
-Three paired seeds, two degrees of freedom; no multiplicity correction. The contrasts are exploratory, not confirmatory. No new training or inference.
+The Holm adjustment covers only the three selected main overlap contrasts. Three paired seeds (df = 2), unadjusted confidence intervals, and retrospective model selection limit inference; the results remain exploratory, not confirmatory. No new training or inference.
 
 | Model | Parameters | Epochs (42 / 123 / 2025) | DRIVE Dice mean | Mean FP pixels |
 |---|---:|---|---:|---:|
@@ -63,7 +63,7 @@ The proposed MS-SE Attention U-Net leads FIVES across all three seeds; its mean 
 
 - [C1–C4 / RQ1–RQ4 evidence map](docs/manuscript_evidence_map.md)
 - [All 15 historical runs and supplementary analyses](docs/supplementary_experimental_evidence.md)
-- [Run-level CSV](results/run_level_metrics_15.csv), [aggregate CSV](results/model_metrics_mean_sd_ci95.csv), [per-image CSV](results/per_image_metrics_15.csv), [threshold curves](results/validation_threshold_curves.csv), [historical paired contrasts](results/paired_Dice_t_tests.csv)
+- [Run-level CSV](results/run_level_metrics_15.csv), [aggregate CSV](results/model_metrics_mean_sd_ci95.csv), [per-image CSV](results/per_image_metrics_15.csv), [threshold curves](results/validation_threshold_curves.csv), [historical paired contrasts](results/paired_Dice_t_tests.csv), [main paired contrasts with Holm adjustment](results/msse_main_paired_contrasts_holm.csv)
 - [Analysis notebook](EAG_UNet_Complete_Experiment_Analysis.ipynb), [requirements](requirements.txt), [data availability](DATA_AVAILABILITY.md)
 
 ### Historical gallery (five configurations, including redundant full-gate control)

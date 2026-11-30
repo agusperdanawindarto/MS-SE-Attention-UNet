@@ -1,6 +1,8 @@
-# EAG-UNet | Leakage-Audited Multi-Seed Retinal Vessel Segmentation
+# EAG-UNet | Controlled Multi-Seed Retinal Vessel Segmentation
 
-**Research reproducibility package, IEEE Access manuscript ID Access-2026-43389.**
+**Working manuscript:** Revisiting Attention-Gated and Multiscale Feature Fusion for Retinal Vessel Segmentation: A Controlled Multi-Seed Evaluation
+
+This is the reproducibility companion for the retrospective comparative manuscript revision. Historical EAG-UNet identifiers are retained for traceability; no publication or acceptance is claimed. See the [manuscript evidence map](docs/manuscript_evidence_map.md) for RQ-to-artifact alignment.
 
 The primary output is a single executable notebook: [EAG_UNet_Complete_Experiment_Analysis.ipynb](EAG_UNet_Complete_Experiment_Analysis.ipynb). It reads existing experiments, independently validates 15 completed run summaries, recomputes statistics, produces Figures 1–6, and optionally loads trained checkpoint weights to calculate real binary predictions and segmentation-targeted Grad-CAM Figures 7–8. **No model training is performed.**
 
@@ -53,7 +55,7 @@ These are **observed results** from 15 audited final evaluations, not validation
 
 ## 4. Architecture and efficiency
 
-All five models use a same-resolution encoder-decoder workflow. EAG-UNet is mathematically and structurally equivalent to the conventional Attention U-Net baseline in the inspected experiment code, with **4,130,441** trainable parameters each. U-Net has 4,080,937; ResUNet has 4,182,649; MS-SE Attention U-Net has 5,253,038. The MS-SE encoder adds parallel 3x3 and 5x5 convolutions, projection, batch normalization, and squeeze-and-excitation before the gated decoder. These are known ingredients. Parameters alone cannot establish runtime efficiency, FLOPs, FPS or peak GPU memory; these values are not invented here.
+All five models use a same-resolution encoder-decoder workflow. EAG-UNet in full-gate mode uses the same convolutional encoder, four additive skip gates and decoder as the standard Attention U-Net in the archived notebook, with **4,130,441** recorded parameters each. U-Net has 4,080,937; ResUNet has 4,182,649; MS-SE Attention U-Net has 5,253,038. The MS-SE encoder adds parallel 3x3 and 5x5 convolutions, projection, batch normalization, and squeeze-and-excitation before the gated decoder. These are known ingredients. Parameters alone cannot establish runtime efficiency, FLOPs, FPS or peak GPU memory; these values are not invented here.
 
 ## 5. Figure gallery
 
@@ -99,6 +101,7 @@ EAG-UNet/
   EAG_UNet_Complete_Experiment_Analysis.ipynb
   requirements.txt
   DATA_AVAILABILITY.md
+  docs/manuscript_evidence_map.md
   figures/
     fig01_fives_dice.png
     fig02_four_metrics.png
@@ -129,7 +132,7 @@ EAG-UNet/
 
 ## 8. Verification and limitations
 
-- Every 15 run folders was checked for best.weights.h5, train_summary.json, evaluation_summary.json and per-image test_metrics.csv; Dice recomputed exactly from 199 distinct SHA-256 input contents per seed.
+- The original experiment audit reports that all 15 run folders were checked for best.weights.h5, train_summary.json, evaluation_summary.json and per-image test_metrics.csv; Dice recomputed exactly from 199 distinct SHA-256 input contents per seed.
 - 20 DRIVE training-partition entries were verified for each run, so external results cannot be called a DRIVE official test benchmark.
 - Checkpoint-derived Grad-CAM and predicted masks were generated with **no retraining** from the saved 42-seed checkpoint and fixed validation threshold for each of the five models.
 - An image-byte hash catches exact duplicates, but not near duplicates, multiple photos from the same patient, or shared acquisition sessions.
@@ -142,4 +145,4 @@ The source fundus photographs, full binary annotations, and trained checkpoint b
 
 ## 10. Authors and citation
 
-Prepared as the open-research computational appendix for manuscript **Access-2026-43389**. For scientific citation, reference the final published manuscript when available and separately cite the FIVES dataset. A final journal publication has **not** been claimed.
+Prepared as the computational companion for the working manuscript listed above (historical manuscript identifier: Access-2026-43389). For scientific citation, reference the final published manuscript when available and separately cite the FIVES dataset. A final journal publication has **not** been claimed.

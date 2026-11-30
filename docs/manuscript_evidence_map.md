@@ -22,3 +22,13 @@
 The Holm adjustment covers only the three selected main overlap contrasts. Three paired seeds (df = 2), unadjusted confidence intervals, and retrospective model selection limit inference; the results remain exploratory, not confirmatory. No new training or inference.
 
 [Holm-adjusted main contrasts](../results/msse_main_paired_contrasts_holm.csv).
+
+## Additional matched-image evidence and artwork
+
+| Baseline | P higher / 597 | Baseline higher | Median paired Dice delta |
+|---|---:|---:|---:|
+| U-Net | 577 (96.6%) | 20 | 0.042709 |
+| ResUNet | 575 (96.3%) | 22 | 0.039872 |
+| Attention U-Net | 577 (96.6%) | 20 | 0.039787 |
+
+The main manuscript RQ1 includes all matched-image wins/losses and descriptive median differences, not independent-subject inference. [Per-seed CSV](../results/msse_matched_image_dice.csv). Figures 7–8 use archived predictions/attribution panels, cropped and relabelled; higher-resolution 600+ dpi export canvases are in [figures/manuscript](../figures/manuscript). The exported resolution does not add native image detail. No historical record has been deleted.

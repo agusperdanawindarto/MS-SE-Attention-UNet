@@ -2,7 +2,7 @@
 
 **Working manuscript:** Multiscale Squeeze-and-Excitation Attention U-Net for Retinal Vessel Segmentation: A Controlled Multi-Seed Evaluation
 
-**Proposed Model (P):** Multiscale Squeeze-and-Excitation Attention U-Net (MS-SE Attention U-Net). The repository URL and original model identifiers remain unchanged for traceability. This retrospective revision selects MS-SE as the focus after the experiments; it is not a prospective or preregistered design, a new attention operator, or an accepted publication.
+**Proposed Model (P):** Multiscale Squeeze-and-Excitation Attention U-Net (MS-SE Attention U-Net). The repository was renamed to match the proposed model; its stable ID, history and original model identifiers remain unchanged for traceability. This retrospective revision selects MS-SE as the focus after the experiments; it is not a prospective or preregistered design, a new attention operator, or an accepted publication.
 
 ## Scientific scope and experiment inventory
 
@@ -59,12 +59,31 @@ The Holm adjustment covers only the three selected main overlap contrasts. Three
 
 The proposed MS-SE Attention U-Net leads FIVES across all three seeds; its mean DRIVE advantage over B3 is only about 0.006455 and it does not lead at every transfer seed. Parameter count rises by 27.2% versus B3; all proposed-model runs reach the epoch ceiling. No FPS, FLOPs, latency or clinical claim is supported.
 
+### Matched image–seed descriptive evidence (RQ1)
+
+| Baseline | P higher / 597 | Baseline higher | Median paired Dice delta |
+|---|---:|---:|---:|
+| U-Net | 577 (96.6%) | 20 | 0.042709 |
+| ResUNet | 575 (96.3%) | 22 | 0.039872 |
+| Attention U-Net | 577 (96.6%) | 20 | 0.039787 |
+
+Within each model/seed, annotation-level Dice is averaged by exact input hash; the same 199 hashes are paired across models for each seed. Ties use an absolute tolerance of 1e-12. The pooled 597 observations per comparison repeat test images across seeds and are not independent patients. All losses are retained; no new inference or significance test was performed. [Complete per-seed results](results/msse_matched_image_dice.csv).
+
 ## Evidence and reproducibility
 
 - [C1–C4 / RQ1–RQ4 evidence map](docs/manuscript_evidence_map.md)
 - [All 15 historical runs and supplementary analyses](docs/supplementary_experimental_evidence.md)
 - [Run-level CSV](results/run_level_metrics_15.csv), [aggregate CSV](results/model_metrics_mean_sd_ci95.csv), [per-image CSV](results/per_image_metrics_15.csv), [threshold curves](results/validation_threshold_curves.csv), [historical paired contrasts](results/paired_Dice_t_tests.csv), [main paired contrasts with Holm adjustment](results/msse_main_paired_contrasts_holm.csv)
 - [Analysis notebook](EAG_UNet_Complete_Experiment_Analysis.ipynb), [requirements](requirements.txt), [data availability](DATA_AVAILABILITY.md)
+
+## Publication artwork (Figures 7–8)
+
+The repository has been renamed from EAG-UNet to **MS-SE-Attention-UNet**; the repository ID and history are unchanged. The historical notebook filename and experiment identifiers are retained for provenance.
+
+- [Figure 7 — actual predictions](figures/manuscript/Fig7_MSSE_600dpi.png): 3708 × 1908 px, export 618 dpi at 6.00 in; native source detail equivalent to 309 dpi.
+- [Figure 8 — archived Grad-CAM](figures/manuscript/Fig8_MSSE_600dpi.png): 3192 × 1962 px, export 619.8 dpi at 5.15 in; native source detail equivalent to 309.9 dpi.
+
+These are deterministic crops of the higher-resolution original repository grids, excluding only the redundant full-gate model column, with fresh labels and exact 2× nearest-neighbor pixel replication. All three historical cases remain in the same order. No masks, attribution values, image detail or predictions were generated. Nominal 600+ dpi export does not create 600 dpi native detail. The original grids and hashes remain available. FIVES source: Jin et al., dataset [Figshare](https://doi.org/10.6084/m9.figshare.19688169.v1); reuse subject to original dataset terms. For LaTeX, use the higher-resolution repository artwork at the specified widths rather than the smaller Word previews.
 
 ### Historical gallery (five configurations, including redundant full-gate control)
 

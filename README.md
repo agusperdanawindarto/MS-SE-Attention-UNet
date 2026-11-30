@@ -2,7 +2,7 @@
 
 **Working manuscript:** Multiscale Squeeze-and-Excitation Attention U-Net for Retinal Vessel Segmentation: A Controlled Multi-Seed Evaluation
 
-**Proposed configuration (P):** Multiscale Squeeze-and-Excitation Attention U-Net (MS-SE Attention U-Net). The repository URL and original model identifiers remain unchanged for traceability. This retrospective revision selects MS-SE as the focus after the experiments; it is not a prospective or preregistered design, a new attention operator, or an accepted publication.
+**Proposed Model (P):** Multiscale Squeeze-and-Excitation Attention U-Net (MS-SE Attention U-Net). The repository URL and original model identifiers remain unchanged for traceability. This retrospective revision selects MS-SE as the focus after the experiments; it is not a prospective or preregistered design, a new attention operator, or an accepted publication.
 
 ## Scientific scope and experiment inventory
 
@@ -11,15 +11,21 @@
 | B1 | U-Net | 42, 123, 2025 | Conventional baseline |
 | B2 | ResUNet | 42, 123, 2025 | Residual encoder baseline |
 | B3 | Attention U-Net | 42, 123, 2025 | Primary gated baseline |
-| P | MS-SE Attention U-Net | 42, 123, 2025 | Proposed configuration |
+| **P** | **MS-SE Attention U-Net** | 42, 123, 2025 | **Proposed Model (this study)** |
 
 The main manuscript compares **12 existing runs** (four distinct architectures). The three historical EAG-UNet full-gate runs are retained in all original CSVs and figures: their builder uses the same encoder, gates and decoder as B3. Their exclusion from the main architecture comparison is a retrospective redundancy decision, not an erasure of unfavorable results. See [full historical evidence](docs/supplementary_experimental_evidence.md). No new training or inference was conducted.
 
 ## Architecture and literature
 
-P replaces the conventional encoder and bottleneck blocks of B3 with parallel 3×3 and 5×5 convolutions (each with stage-width channels), concatenation, 1×1 projection, batch normalization, ReLU and squeeze-and-excitation (ratio 8). Four decoder-guided additive gates and the conventional decoder are retained. The architecture is described by the actual [model builders](EAG_UNet_Complete_Experiment_Analysis.ipynb).
+The proposed MS-SE Attention U-Net (P) replaces the conventional encoder and bottleneck blocks of B3 with parallel 3×3 and 5×5 convolutions (each with stage-width channels), concatenation, 1×1 projection, batch normalization, ReLU and squeeze-and-excitation (ratio 8). Four decoder-guided additive gates and the conventional decoder are retained. The architecture is described by the actual [model builders](EAG_UNet_Complete_Experiment_Analysis.ipynb).
 
 Foundational references: [U-Net](https://doi.org/10.1007/978-3-319-24574-4_28), [residual learning](https://doi.org/10.1109/CVPR.2016.90), [attention gates](https://doi.org/10.1016/j.media.2019.01.012), [SE](https://doi.org/10.1109/TPAMI.2019.2913372). Closely related literature: [MSMA Net (2025)](https://doi.org/10.1038/s41598-024-84255-w) and [MCSE-U-Net (2024)](https://doi.org/10.21037/qims-23-1454). These are literature comparisons only, not retrained baselines. The contribution is the specific encoder-centric integration and controlled empirical evidence; no first-ever combination or component-level causality is claimed.
+
+## Manuscript notation and LaTeX preparation
+
+P denotes the **proposed MS-SE Attention U-Net**, not a separate model. B1–B3 denote the three baseline architectures. Full model names are preferred in prose and literature tables; compact IDs in figures and numerical tables must be defined in the caption or accompanying text. The main paper reports 12 existing runs; all 15 archived runs remain available.
+
+The target journal is [SN Computer Science](https://link.springer.com/journal/42979). The working APA reference-manager master is separate from the numbered submission version. For later LaTeX conversion, use the [official Springer Nature template](https://www.springernature.com/gp/authors/campaigns/latex-author-support), with numbered citations (e.g. `sn-mathphys-num`), editable equations/tables, figure files, BibTeX and cross-references. A LaTeX build has not yet been compiled or validated. Journal submission and acceptance are not claimed.
 
 ## Shared protocol
 
@@ -51,7 +57,7 @@ Three paired seeds, two degrees of freedom; no multiplicity correction. The cont
 | Attention U-Net | 4130441 | 93 / 71 / 87 | 0.759897 | 2436.12 |
 | MS-SE Attention U-Net | 5253038 | 120 / 120 / 120 | 0.766352 | 1382.94 |
 
-P leads FIVES across all three seeds; its mean DRIVE advantage over B3 is only about 0.006455 and it does not lead at every transfer seed. Parameter count rises by 27.2% versus B3; all P runs reach the epoch ceiling. No FPS, FLOPs, latency or clinical claim is supported.
+The proposed MS-SE Attention U-Net leads FIVES across all three seeds; its mean DRIVE advantage over B3 is only about 0.006455 and it does not lead at every transfer seed. Parameter count rises by 27.2% versus B3; all proposed-model runs reach the epoch ceiling. No FPS, FLOPs, latency or clinical claim is supported.
 
 ## Evidence and reproducibility
 

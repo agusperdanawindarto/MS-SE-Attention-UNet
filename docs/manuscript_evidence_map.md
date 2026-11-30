@@ -2,6 +2,8 @@
 
 **Working title:** Multiscale Squeeze-and-Excitation Attention U-Net for Retinal Vessel Segmentation: A Controlled Multi-Seed Evaluation
 
+**Model notation:** B1 = U-Net; B2 = ResUNet; B3 = Attention U-Net (primary baseline); P = MS-SE Attention U-Net (**Proposed Model**). The proposed model is the retrospectively selected integrated configuration, not a new operator or a prospective hypothesis. Use the full name in literature comparisons and define P explicitly in figure/table captions.
+
 | Contribution and RQ | Evidence | Main manuscript placement |
 |---|---|---|
 | C1/RQ1 — encoder-centric integration and overlap | Model builders; FIVES Dice, IoU; paired contrasts from the 12 existing main runs | Figs. 1–2, Tables 1–3, Fig. 4 |

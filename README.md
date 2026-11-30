@@ -139,7 +139,7 @@ Figure 7 presents **real predicted masks** against FIVES ground truth, using see
 | C3 / RQ3 | Tables 3 and 5: model size and stopping behavior |
 | C4 / RQ4 | Table 6, Fig. 6: seed consistency and limited frozen transfer |
 
-See the [manuscript evidence map](docs/manuscript_evidence_map.md) and [supplementary evidence](docs/supplementary_experimental_evidence.md). Main manuscript figure numbers and repository gallery filenames are distinct. Threshold sensitivity and per-image score distributions are retained as supplementary figures; the main manuscript includes a seed-42 selection illustration and selected qualitative cases. No paper acceptance is asserted.
+See the [manuscript evidence map](docs/manuscript_evidence_map.md) and [supplementary evidence](docs/supplementary_experimental_evidence.md). The revised main manuscript also includes Section 4.6 and Table 7, reporting precision, sensitivity, false-positive pixels and DRIVE clDice for all five configurations, with descriptive focus-versus-comparator differences and archive consistency checks. Main manuscript figure numbers and repository gallery filenames are distinct. Threshold sensitivity and per-image score distributions are retained as supplementary figures; the main manuscript includes a seed-42 selection illustration and selected qualitative cases. No paper acceptance is asserted.
 
 ## 7. Repository structure
 

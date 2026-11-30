@@ -17,6 +17,8 @@ This is a retrospective, evidence-driven revision of the existing 15-run compari
 
 ## Additional archived evidence
 
+The revised main manuscript Section 4.6 and Table 7 summarize precision, sensitivity, false-positive pixel counts and DRIVE clDice (mean ± sample SD), direct focus-versus-four-comparator Dice differences, and the archived metric/threshold consistency check. Section 4.7 discusses limitations.
+
 [Supplementary experimental evidence](supplementary_experimental_evidence.md) includes precision, sensitivity, FP pixel counts, DRIVE clDice, all 15 seed-level scores and selected thresholds, descriptive per-image quartiles, and the focus-versus-four-comparator differences. The complete [validation sensitivity figure](../figures/fig05_threshold_sensitivity.png) and [image-level boxplot](../figures/fig06_image_level_boxplots.png) complement the main manuscript rather than represent extra training runs. Main manuscript figures 1–2 are revised literature-grounded schematics; the archived gallery is a separate sequence and does not contain those two revised schematics.
 
 ## Interpretation constraints

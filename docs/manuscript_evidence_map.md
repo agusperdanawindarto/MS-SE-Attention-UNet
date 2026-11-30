@@ -15,6 +15,10 @@ This is a retrospective, evidence-driven revision of the existing 15-run compari
 | Qualitative context | Figs. 7–8 | [Prediction grid](../figures/fig07_prediction_grid.png), [Grad-CAM](../figures/fig08_gradcam_grid.png), [case selection](../results/qualitative_case_selection.csv), [attribution manifest](../results/gradcam_attribution_manifest.csv) |
 | Architecture and model selection | Figs. 1–3; Table 2 | [Analysis notebook](../EAG_UNet_Complete_Experiment_Analysis.ipynb), [threshold curves](../results/validation_threshold_curves.csv) |
 
+## Additional archived evidence
+
+[Supplementary experimental evidence](supplementary_experimental_evidence.md) includes precision, sensitivity, FP pixel counts, DRIVE clDice, all 15 seed-level scores and selected thresholds, descriptive per-image quartiles, and the focus-versus-four-comparator differences. The complete [validation sensitivity figure](../figures/fig05_threshold_sensitivity.png) and [image-level boxplot](../figures/fig06_image_level_boxplots.png) complement the main manuscript rather than represent extra training runs. Main manuscript figures 1–2 are revised literature-grounded schematics; the archived gallery is a separate sequence and does not contain those two revised schematics.
+
 ## Interpretation constraints
 
 - The notebook's `build_eag_unet(gate_mode="full")` and `build_attention_unet_standard` use the same convolutional encoder, four additive gates and decoder. The negative-control contrast does not demonstrate superiority or statistical equivalence.

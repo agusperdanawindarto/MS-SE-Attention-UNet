@@ -11,7 +11,7 @@
 | C3/RQ3 — capacity and stopping | Parameter counts and epochs, no runtime claim | Table 5 |
 | C4/RQ4 — stability and transfer | Three seed-level FIVES scores and frozen DRIVE training partition results | Fig. 6, Table 6 |
 
-[All run records](../results/run_level_metrics_15.csv), [aggregate metrics](../results/model_metrics_mean_sd_ci95.csv), [supplementary evidence](supplementary_experimental_evidence.md). Main selection is retrospective: 12 main runs and 3 historical EAG full-gate runs; the latter are retained, have the same architecture as standard Attention U-Net, and are not treated as an independent architecture. Historical paired EAG–Attention Dice difference 0.000572, p=0.5807; no superiority or equivalence conclusion. The historical qualitative cases are retained transparently. No ablation, runtime, or new training is claimed. MSMA Net and MCSE-U-Net are literature-only comparators.
+[All run records](../results/run_level_metrics_15.csv), [aggregate metrics](../results/model_metrics_mean_sd_ci95.csv), [supplementary evidence](supplementary_experimental_evidence.md). Main selection is retrospective: 12 main runs and 3 historical EAG full-gate runs; the latter are retained, have the same architecture as standard Attention U-Net, and are not treated as an independent architecture. Historical paired EAG–Attention Dice difference 0.000572, p=0.5807; no superiority or equivalence conclusion. The historical qualitative cases are retained transparently. No ablation, runtime, or new training is claimed. MSMA Net, MCSE-U-Net and RepFed-Net are literature-only comparators.
 
 | Comparison | Δ Dice | 95% paired t interval (unadjusted) | unadjusted p | Holm p |
 |---|---:|---:|---:|---:|
@@ -32,3 +32,10 @@ The Holm adjustment covers only the three selected main overlap contrasts. Three
 | Attention U-Net | 577 (96.6%) | 20 | 0.039787 |
 
 The main manuscript RQ1 includes all matched-image wins/losses and descriptive median differences, not independent-subject inference. [Per-seed CSV](../results/msse_matched_image_dice.csv). Figures 7–8 use archived predictions/attribution panels, cropped and relabelled; higher-resolution 600+ dpi export canvases are in [figures/manuscript](../figures/manuscript). The exported resolution does not add native image detail. No historical record has been deleted.
+
+## Local manuscript V41: vector artwork
+
+- [Figure 1 — Research framework (PDF)](../figures/manuscript/Fig1_Research_Framework.pdf) · [SVG](../figures/manuscript/Fig1_Research_Framework.svg) · [Matplotlib source](../figures/manuscript/Fig1_Research_Framework.py).
+- [Figure 2 — Baseline and proposed architecture (PDF)](../figures/manuscript/Fig2_Proposed_Method.pdf) · [SVG](../figures/manuscript/Fig2_Proposed_Method.svg) · [Matplotlib source](../figures/manuscript/Fig2_Proposed_Method.py).
+
+Figure 2 describes Equations (1)–(7), highlighting the five MS-SE replacements separately from the retained additive gates, decoder and shared BCE + soft Dice objective. Local V41 changes only Figure 2 and its caption/placement relative to V40 (Figure 1 revision). The archived scores, all 15 run records, references to experiment artifacts, and historical outputs are unchanged. The local LaTeX build is 21 pages; this does not establish editorial approval or acceptance.
